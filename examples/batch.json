@@ -1,0 +1,19 @@
+{
+  "max_runs": 50,
+  "resource_limits": {
+    "AP budget": 10,
+    "teapots": 8
+  },
+  "members": [
+    {
+      "name": "自有甲",
+      "gain": 12000,
+      "remaining": 38000
+    },
+    {
+      "name": "自有乙",
+      "gain": 9000,
+      "remaining": 280000
+    }
+  ]
+}
