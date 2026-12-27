@@ -1,6 +1,6 @@
 # FGO Battle Workflow
 
-Fate/Grand Order 实战与羁绊周回 Agent Skill · v0.1.0
+Fate/Grand Order 实战与羁绊周回 Agent Skill · v0.2.0
 
 把选队、伤害与羁绊核验、单场试跑、有限批次、异常停机和交接记录整理成可复用的 Agent Skill。**不是游戏客户端、自动战斗引擎或 FGO 数据查询 Skill。**
 
@@ -11,6 +11,9 @@ Fate/Grand Order 实战与羁绊周回 Agent Skill · v0.1.0
 - 支持用户已有的 MaaFgo / BBchannel 工作流：核对控制状态、单场验证、有限批次与满绊停机。
 - 离线 Python 工具根据经核实的每场羁绊和剩余上限计算安全批次上限；不连接游戏、不发送点击、不消费资源。
 - 不附带账号、Box、抓包、截图、游戏资源、识别模板、私人预设或固定坐标。
+
+- 本地脱敏监察：任务身份核验、日志与通关双信号、暂停/续跑剩余量、轮换前的独立确认。不启动游戏或通知服务。
+- 以 [队伍与策略约束](references/team-and-policy.md) 复核真实助战硬条件、低 COST 组合及资源保留规则。
 
 ## 安装
 
@@ -30,10 +33,15 @@ Python 3.10+，无第三方依赖。
 
 ```bash
 python scripts/plan_batch.py examples/batch.json
+python scripts/assess_run.py examples/run-observation.json
 python -m unittest discover -s tests -v
 ```
 
 示例输出推荐 4 场，甲实际获得 38,000 羁绊，溢出 10,000。详见 [批次计算](references/batch-planning.md) 和 [BBC 与现场检查](references/emulator-and-presets.md)。
+
+## 实现来源
+
+参考 [SkadiRepository/MaaFgo-Agent](https://github.com/SkadiRepository/MaaFgo-Agent) 的架构思路：任务身份绑定、分离日志和成功局计时、滚动候补、仅恢复剩余次数、事件和通知分离。其许可为 AGPL-3.0；本项目不复制或执行其代码，新增实现及原有仓库保留 MIT。Chaldea、MaaFgo/BBchannel 与可选 FGOBondApp 由用户单独使用，不捆绑安装或数据。
 
 ## 验证范围
 

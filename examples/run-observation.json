@@ -1,0 +1,13 @@
+{
+  "expected_task": "demo-task",
+  "observed_task": "demo-task",
+  "status": "running",
+  "requested": 40,
+  "completed": 23,
+  "manual_stop": false,
+  "completion_verified": true,
+  "log_age_s": 15,
+  "log_limit_s": 120,
+  "clear_age_s": 500,
+  "clear_limit_s": 400
+}
