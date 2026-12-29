@@ -35,3 +35,10 @@ class TestAssess(unittest.TestCase):
         self.assertEqual(m.assess(row(completed=40,status="running"))["action"],"review")
     def test_closed(self):
         self.assertEqual(m.assess(row(cause="quest_closed"))["action"],"hold")
+
+    def test_monitor_only(self):
+        r=m.assess(row(monitor_only=True))
+        self.assertEqual(r['action'],'hold')
+        self.assertNotIn('next_runs',r)
+        self.assertEqual(m.assess(row(monitor_only=True,status='running'))['action'],'observe_only')
+        self.assertEqual(m.assess(row(monitor_only=True,completed=40))['action'],'done')

@@ -1,0 +1,29 @@
+{
+  "collection_no": 999,
+  "current_total_exp": 1000,
+  "goal_total_exp": 5000,
+  "allowed_locations": [
+    "main"
+  ],
+  "inventory": [
+    {
+      "stack_key": "demo-exp",
+      "category": "combineMaterial",
+      "is_exp_card": true,
+      "location": "main",
+      "available": true,
+      "count": 10,
+      "effective_exp_each": 100
+    },
+    {
+      "stack_key": "demo-fou",
+      "category": "statusUp",
+      "is_exp_card": false,
+      "location": "main",
+      "available": true,
+      "count": 20
+    }
+  ],
+  "verified_exp_per_clear": 700,
+  "max_runs": 3
+}

@@ -48,6 +48,8 @@ def assess(d):
                 if integer(age, age_key) >= integer(limit, limit_key, 1):
                     alerts.append(alarm)
         return result
+    if d.get("monitor_only") is True:
+        result["action"] = "hold"; alerts.append("monitor_only"); return result
     if status == "unknown" or d.get("observation_fresh") is not True:
         alerts.append("fresh_live_state_required"); return result
     cause = d.get("cause")
