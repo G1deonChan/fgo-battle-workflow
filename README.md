@@ -1,6 +1,6 @@
 # FGO Battle Workflow
 
-Fate/Grand Order 实战与羁绊周回 Agent Skill · v0.3.0
+Fate/Grand Order 实战与羁绊周回 Agent Skill · v0.3.1
 
 把选队、伤害与羁绊核验、单场试跑、有限批次、异常停机和交接记录整理成可复用的 Agent Skill。**不是游戏客户端、自动战斗引擎或 FGO 数据查询 Skill。**
 
@@ -17,6 +17,7 @@ Fate/Grand Order 实战与羁绊周回 Agent Skill · v0.3.0
 
 - 新增 [数据与经验](references/data-and-exp.md)：先核实黑话/图鉴身份、最新抓包与当前持有实例；基于已核实经验库存和实测掉落估算周回数。
 - 仅监工模式：用户已配好 BBC 时只观察，不重开、不并发 GUI。
+- BBC 槽位绑定检查：只绑定实际依赖身份的战斗成员，纯羁绊乘客不锁定名字；六人编队与作业分离，便于轮换。
 
 ## 安装
 
@@ -38,6 +39,7 @@ Python 3.10+，无第三方依赖。
 python scripts/plan_batch.py examples/batch.json
 python scripts/assess_run.py examples/run-observation.json
 python scripts/plan_exp.py examples/exp-plan.json
+python scripts/check_bbc_bindings.py examples/bbc-bindings.json --bind 0 1 2
 python -m unittest discover -s tests -v
 ```
 

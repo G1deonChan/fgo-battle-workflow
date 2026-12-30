@@ -26,6 +26,8 @@ description: "Plan, verify, and optionally execute Fate/Grand Order battles and 
 
 详见 [队伍与策略约束](references/team-and-policy.md)：支援的可见再临、礼装/技能硬条件、低 COST 轮换候选、国服实装与用户资源保留线。
 
+- **BBC 作业不是六人队伍快照。** 只绑定实际参与技能、宝具、指令卡识别、换人或特定助战筛选所必需的从者；纯蹭羁绊位（包括前排乘客）留空，后排仅在实际换人/参战等确有依赖时才绑定。保存前以当前客户端导出的格式核对 `servant_0_name` 至 `servant_5_name`（未绑定用 JSON null），用 [check_bbc_bindings.py](scripts/check_bbc_bindings.py) 检查显式必需槽位；不得把整队名单复制为 BBC 绑定。完整六人名单只保留在游戏编队及独立羁绊计划里。纯乘客轮换不重编 BBC，重新计算羁绊、COST、必要礼装及批次数即可。
+
 ## 有边界周回
 
 - 区分已授权的日常消耗品（AP、果实、茶壶）、需单独授权的稀有资源（梦火、圣杯、冠位/罗盘、升级、出售物品等）以及杜绝自动购买、抽卡、圣晶石消费的默认边界。旧会话中的某次授权不是永久授权；本次只用明确允许的对象、数量和操作，避免全局自动梦火/出售开关。
